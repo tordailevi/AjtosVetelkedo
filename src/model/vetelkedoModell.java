@@ -1,38 +1,34 @@
-
 package model;
 
+import java.util.Random;
+
 public class vetelkedoModell {
-    private String eleres;
-    private int id;
-    private int prize;
+    private Ajto[] ajtok;
+    private int kincsesAjtoIndex;
 
-    public vetelkedoModell(String eleres, int id, int prize) {
-        this.eleres = eleres;
-        this.id = id;
-        this.prize = prize;
-    }
-    
-    public void setEleres(String eleres) {
-        this.eleres = eleres;
-    }
+    public vetelkedoModell() {
+        ajtok = new Ajto[3];
+        for (int i = 0; i < 3; i++) {
+            ajtok[i] = new Ajto("kepek/zarvaAjto.png");
+        }
 
-    public void setId(int id) {
-        this.id = id;
+        Random rand = new Random();
+        kincsesAjtoIndex = rand.nextInt(3); // 0–2
     }
 
-    public void setPrize(int prize) {
-        this.prize = prize;
+    public Ajto[] getAjtok() {
+        return ajtok;
     }
 
-    public String getEleres() {
-        return eleres;
+    public int getKincsesAjtoIndex() {
+        return kincsesAjtoIndex;
     }
 
-    public int getId() {
-        return id;
-    }
-
-    public int getPrize() {
-        return prize;
+    public void ajtoKinyit(int index) {
+        if (index == kincsesAjtoIndex) {
+            ajtok[index].setEleres("kepek/kincsesAjto.png");
+        } else {
+            ajtok[index].setEleres("kepek/uresAjto.png");
+        }
     }
 }

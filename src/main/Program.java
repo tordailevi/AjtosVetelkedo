@@ -1,16 +1,17 @@
-
 package main;
 
+import controller.vetelkedoController;
+import model.vetelkedoModell;
 import view.vetelkedoView;
 
 public class Program {
-
     public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new vetelkedoView().setVisible(true);
-            }
+        javax.swing.SwingUtilities.invokeLater(() -> {
+            vetelkedoView view = new vetelkedoView();
+            vetelkedoModell modell = new vetelkedoModell();
+            new vetelkedoController(view, modell);
+
+            view.setVisible(true);
         });
     }
-    
 }
